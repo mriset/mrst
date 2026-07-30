@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<title>Rapor Bacaan Santri — Rumah Belajar Riyadhussunnah</title>
+<style>
+  :root{
+    --text:#2C2C2B; --muted:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --red:#E56458;
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.5;color:var(--text);background:var(--soft);-webkit-text-size-adjust:100%}
+  button{font:inherit;color:inherit;cursor:pointer}
+  input,textarea{font:inherit;color:inherit}
+
+  /* ============ MOBILE-FIRST SHELL ============ */
+  .appbar{position:sticky;top:0;z-index:30;background:var(--canvas);border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:8px;padding:10px 12px}
+  .appbar h1{font-size:15px;margin:0;line-height:1.25;flex:1;min-width:0}
+  .appbar h1 small{display:block;font-size:12px;font-weight:400;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{min-width:44px;min-height:44px;border:1px solid var(--border);background:var(--canvas);
+    border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;padding:0 12px}
+  .icon-btn:active{background:var(--surface2)}
+
+  .tabs{position:sticky;top:65px;z-index:29;display:flex;gap:6px;padding:8px 12px;
+    background:var(--soft);border-bottom:1px solid var(--border)}
+  .tab{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--canvas);
+    font-size:14px;font-weight:500}
+  .tab[aria-selected="true"]{background:var(--blue-soft);border-color:#BFDDF6;color:#175B9E}
+
+  .panels{padding:12px 12px calc(96px + var(--safe-b))}
+  .panel{display:none}
+  .panel.active{display:block}
+
+  .card{background:var(--canvas);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .field{margin-bottom:12px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+  .field .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .field input,.field textarea{width:100%;min-height:46px;padding:11px 12px;border:1px solid var(--border);
+    border-radius:10px;background:var(--canvas);font-size:16px}
+  .field textarea{min-height:76px;resize:vertical;line-height:1.45}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .grid2{display:grid;grid-template-columns:1fr;gap:12px}
+  .sub-lines{display:grid;gap:8px}
+
+  .doc-note{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .doc-viewport{overflow:hidden;border-radius:8px}
+  .doc-scale{width:794px;transform-origin:top left}
+
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--canvas);
+    border-top:1px solid var(--border);padding:10px 12px calc(10px + var(--safe-b));display:flex;gap:8px;align-items:center}
+  .actionbar .btn-main{flex:1;min-height:48px;border-radius:12px;background:var(--blue);border:1px solid var(--blue);
+    color:#fff;font-size:15px;font-weight:600}
+  .actionbar .btn-ghost{min-height:48px;border-radius:12px;border:1px solid var(--border);background:var(--canvas);
+    padding:0 14px;font-size:14px;font-weight:500}
+  .save-pill{font-size:12px;color:var(--muted);min-width:62px;text-align:center}
+
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .backdrop.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--canvas);border-radius:16px 16px 0 0;
+    max-height:86vh;display:flex;flex-direction:column;transform:translateY(101%);transition:transform .24s ease;
+    padding-bottom:var(--safe-b)}
+  .drawer.open{transform:translateY(0)}
+  .grabber{width:40px;height:4px;border-radius:2px;background:var(--border);margin:8px auto 0}
+  .drawer-head{padding:12px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .drawer-head h2{font-size:15px;margin:0;flex:1}
+  .drawer-body{overflow:auto;padding:12px 16px;flex:1}
+  .drawer-foot{border-top:1px solid var(--border);padding:12px 16px;display:grid;gap:8px}
+
+  .rec{width:100%;text-align:left;background:var(--canvas);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:56px}
+  .rec.active{background:var(--blue-soft);border-color:#BFDDF6}
+  .rec .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:0 0 8px;opacity:0}
+  .rec.active .dot{opacity:1}
+  .rec .txt{flex:1;min-width:0}
+  .rec strong{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec .txt span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btn{min-height:48px;border-radius:12px;border:1px solid var(--border);background:var(--canvas);
+    font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;padding:0 14px}
+  .btn:active{background:var(--surface2)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.danger{color:var(--red);border-color:#F3D3D0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  input[type=file]{display:none}
+
+  .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);background:#2C2C2B;
+    color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;opacity:0;pointer-events:none;
+    transition:opacity .18s;max-width:88vw;text-align:center}
+  .toast.show{opacity:1}
+
+  /* ============ DOKUMEN A4 (identik formulir asli) ============ */
+  .sheet{width:794px;min-height:1123px;background:#fff;padding:68px 60px 60px;font-family:Arial,Helvetica,sans-serif;
+    color:#000;font-size:14.7px;position:relative;overflow:hidden;
+    box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.04)}
+  .body-layer{position:relative;z-index:2}
+  .watermark{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:446px;height:446px;
+    opacity:.16;z-index:1;pointer-events:none;display:none}
+  .watermark img{width:100%;height:100%;object-fit:contain}
+  .sheet.wm-on .watermark{display:block}
+
+  .doc-head{display:flex;align-items:center;gap:12px}
+  .logo{width:121px;height:106px;flex:0 0 121px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    border:1px dashed #c4c4c4;background:#fafafa;font-size:11px;color:#8a8a8a;text-align:center;line-height:1.25;padding:6px}
+  .logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+  .logo.has-img{border:none;background:transparent;padding:0}
+  .doc-title{flex:1;text-align:center;padding-right:23px}
+  .doc-title b{display:block;font-size:16.6px;line-height:1.35}
+  .doc-title span{display:block;font-size:16px;line-height:1.35}
+  .rule{border-bottom:1.6px solid #000;margin-top:8px}
+
+  .meta{margin:26px 0 15px;padding-left:30px}
+  .meta div{display:flex;line-height:1.55}
+  .meta .k{width:197px;flex:0 0 197px;white-space:nowrap}
+  .meta .c{width:23px;flex:0 0 23px}
+  .meta .v{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
+
+  .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet th,.sheet td{border:1px solid #000;padding:5px 9px;font-size:14.7px;vertical-align:middle}
+  .sheet th{text-align:center;font-weight:400}
+  .c-no{width:42px;text-align:center}
+  .c-mat{width:212px}
+  td.note{vertical-align:top;padding:6px 10px}
+  td.note div{white-space:pre-wrap;word-break:break-word;min-height:1.35em}
+  tr.h-xl td{height:128px}
+  tr.h-md td{height:53px}
+  td.sub{padding:0}
+  .sub-wrap{display:flex;flex-direction:column;height:100%}
+  .sub-wrap > div{flex:1;min-height:26px;padding:4px 10px;border-bottom:1px solid #000;white-space:pre-wrap}
+  .sub-wrap > div:last-child{border-bottom:none}
+
+  .adab-table{margin-top:23px}
+  .adab-table .c-lbl{width:113px;text-align:center}
+  .adab-table td.note{height:60px}
+
+  .sign{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;font-size:14px}
+  .sign .col{text-align:center}
+  .sign .head{line-height:1.6}
+  .sign .head div{min-height:1.6em}
+  .sign .paren{margin-top:62px;display:flex;justify-content:center;align-items:baseline;white-space:nowrap}
+  .sign .fill{display:inline-block;min-width:150px;text-align:center;padding:0 4px}
+
+  /* ============ DESKTOP ============ */
+  @media (min-width:1001px){
+    body{background:var(--surface2)}
+    .appbar{padding:12px 24px}
+    .appbar h1{font-size:16px}
+    .tabs{top:69px;justify-content:center;padding:10px 24px}
+    .tab{flex:0 0 220px}
+    .panels{max-width:1140px;margin:0 auto;padding:20px 24px 110px}
+    .grid2{grid-template-columns:1fr 1fr}
+    .doc-viewport{display:flex;justify-content:center}
+    .actionbar{justify-content:center}
+    .actionbar .btn-main{flex:0 0 280px}
+    .save-pill{min-width:110px;text-align:right}
+    .drawer{left:auto;right:0;top:0;bottom:0;width:400px;max-height:none;border-radius:0;
+      transform:translateX(101%);border-left:1px solid var(--border)}
+    .drawer.open{transform:translateX(0)}
+    .grabber{display:none}
+  }
+
+  /* ============ CETAK ============ */
+  @media print{
+    body{background:#fff}
+    .appbar,.tabs,.actionbar,.drawer,.backdrop,.toast,.doc-note,#panel-form{display:none !important}
+    .panels{padding:0;max-width:none;margin:0}
+    #panel-doc{display:block !important}
+    .doc-viewport{overflow:visible;border-radius:0;display:block;height:auto !important}
+    .doc-scale{width:auto !important;transform:none !important;margin:0 !important}
+    .sheet{width:auto;min-height:0;box-shadow:none;padding:0;overflow:visible}
+    .watermark{-webkit-print-color-adjust:exact;print-color-adjust:exact;top:50%}
+    .body-layer{page-break-inside:avoid}
+    .logo{border-color:transparent;background:transparent;color:transparent;width:113px;height:98px;flex:0 0 113px}
+    .meta{margin:19px 0 11px}
+    tr.h-xl td{height:98px}
+    tr.h-md td{height:45px}
+    .adab-table{margin-top:15px}
+    .adab-table td.note{height:53px}
+    .sign{margin-top:26px;page-break-inside:avoid}
+    .sign .paren{margin-top:52px}
+    @page{size:A4;margin:12mm}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <h1>Rapor Bacaan Santri<small id="who">—</small></h1>
+  <button class="icon-btn" id="btn-drawer">Daftar</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" id="tab-form" role="tab" aria-selected="true" aria-controls="panel-form">Isi Data</button>
+  <button class="tab" id="tab-doc" role="tab" aria-selected="false" aria-controls="panel-doc">Pratinjau</button>
+</div>
+
+<div class="panels">
+  <section class="panel active" id="panel-form" role="tabpanel" aria-labelledby="tab-form">
+    <div class="card">
+      <h2>Identitas Santri</h2>
+      <div class="field"><label for="f-nama">Nama</label><input id="f-nama" data-f="nama" type="text" placeholder="Nama santri/santriwati" /></div>
+      <div class="grid2">
+        <div class="field"><label for="f-hafalan">Hafalan</label><input id="f-hafalan" data-f="hafalan" type="text" placeholder="cth. Juz 30" /></div>
+        <div class="field"><label for="f-tilawah">Tilawah</label><input id="f-tilawah" data-f="tilawah" type="text" placeholder="cth. Juz 5 hal. 102" /></div>
+        <div class="field"><label for="f-aisar">Aisar</label><input id="f-aisar" data-f="aisar" type="text" placeholder="cth. Jilid 4 hal. 28" /></div>
+        <div class="field"><label for="f-periode">Periode penilaian</label><input id="f-periode" data-f="periode" type="text" placeholder="cth. Juli 2026" /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Catatan Materi</h2>
+      <div class="field"><label for="i0">1. Makhorijul wa Sifatul Huruf</label><textarea id="i0" data-item="0" rows="3"></textarea></div>
+      <div class="field"><label for="i1">2. Hukum Nun Sukun</label><textarea id="i1" data-item="1" rows="2"></textarea></div>
+      <div class="field"><label for="i2">3. Hukum Mim Sukun</label><textarea id="i2" data-item="2" rows="2"></textarea></div>
+      <div class="field"><label for="i3">4. Hukum Mad</label><textarea id="i3" data-item="3" rows="2"></textarea></div>
+      <div class="field">
+        <label for="i4">5. Itmam Harakat</label>
+        <div class="sub-lines">
+          <input id="i4" data-item="4" type="text" placeholder="Baris 1" />
+          <input data-item="5" type="text" placeholder="Baris 2" />
+          <input data-item="6" type="text" placeholder="Baris 3" />
+        </div>
+        <p class="hint">Tiga baris ini mengikuti kotak bergaris pada formulir asli.</p>
+      </div>
+      <div class="field"><label for="i7">6. Tebal Tipis</label><textarea id="i7" data-item="7" rows="2"></textarea></div>
+      <div class="field"><label for="i8">7. Waqaf &amp; Ibtida</label><textarea id="i8" data-item="8" rows="2"></textarea></div>
+      <div class="field"><label for="i9">8. Catatan Hapalan</label><textarea id="i9" data-item="9" rows="3"></textarea></div>
+    </div>
+
+    <div class="card">
+      <h2>Adab</h2>
+      <div class="field"><label for="f-adab">Catatan adab</label><textarea id="f-adab" data-f="adab" rows="2"></textarea></div>
+    </div>
+
+    <div class="card">
+      <h2>Pengesahan</h2>
+      <div class="grid2">
+        <div class="field"><label for="f-kota">Kota</label><input id="f-kota" data-f="kota" type="text" placeholder="Balikpapan" /></div>
+        <div class="field"><label for="f-tanggal">Tanggal</label><input id="f-tanggal" data-f="tanggal" type="text" placeholder="cth. 27 Juli 2026" /></div>
+        <div class="field"><label for="f-muallimah">Nama muallimah</label><input id="f-muallimah" data-f="muallimah" type="text" /></div>
+        <div class="field"><label for="f-wali">Nama orang tua/wali</label><input id="f-wali" data-f="wali" type="text" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-doc" role="tabpanel" aria-labelledby="tab-doc">
+    <p class="doc-note">Tampilan ini sama dengan hasil cetak A4.</p>
+    <div class="doc-viewport" id="doc-viewport">
+      <div class="doc-scale" id="doc-scale">
+        <section class="sheet wm-on" id="sheet">
+          <div class="watermark" id="watermark"></div>
+          <div class="body-layer">
+            <div class="doc-head">
+              <div class="logo" id="logo">Logo belum diunggah</div>
+              <div class="doc-title">
+                <b>PERKEMBANGAN BACAAN SANTRI/SANTRIWATI</b>
+                <span>RUMAH BELAJAR RIYADHUSSUNNAH</span>
+              </div>
+            </div>
+            <div class="rule"></div>
+
+            <div class="meta">
+              <div><span class="k">NAMA</span><span class="c">:</span><span class="v" data-doc="nama"></span></div>
+              <div><span class="k">HAFALAN</span><span class="c">:</span><span class="v" data-doc="hafalan"></span></div>
+              <div><span class="k">TILAWAH</span><span class="c">:</span><span class="v" data-doc="tilawah"></span></div>
+              <div><span class="k">AISAR</span><span class="c">:</span><span class="v" data-doc="aisar"></span></div>
+              <div><span class="k">PERIODE PENILAIAN</span><span class="c">:</span><span class="v" data-doc="periode"></span></div>
+            </div>
+
+            <table>
+              <thead><tr><th class="c-no">NO</th><th class="c-mat">MATERI</th><th>CATATAN</th></tr></thead>
+              <tbody>
+                <tr class="h-xl"><td class="c-no">1</td><td class="c-mat">Makhorijul wa Sifatul Huruf</td><td class="note"><div data-docitem="0"></div></td></tr>
+                <tr class="h-md"><td class="c-no">2</td><td class="c-mat">Hukum Nun Sukun</td><td class="note"><div data-docitem="1"></div></td></tr>
+                <tr class="h-md"><td class="c-no">3</td><td class="c-mat">Hukum Mim Sukun</td><td class="note"><div data-docitem="2"></div></td></tr>
+                <tr class="h-md"><td class="c-no">4</td><td class="c-mat">Hukum Mad</td><td class="note"><div data-docitem="3"></div></td></tr>
+                <tr class="h-md"><td class="c-no">5</td><td class="c-mat">Itmam Harakat</td>
+                  <td class="note sub"><div class="sub-wrap">
+                    <div data-docitem="4"></div><div data-docitem="5"></div><div data-docitem="6"></div>
+                  </div></td></tr>
+                <tr class="h-md"><td class="c-no">6</td><td class="c-mat">Tebal Tipis</td><td class="note"><div data-docitem="7"></div></td></tr>
+                <tr class="h-md"><td class="c-no">7</td><td class="c-mat">Waqaf &amp; Ibtida</td><td class="note"><div data-docitem="8"></div></td></tr>
+                <tr class="h-xl"><td class="c-no">8</td><td class="c-mat">Catatan Hapalan</td><td class="note"><div data-docitem="9"></div></td></tr>
+              </tbody>
+            </table>
+
+            <table class="adab-table">
+              <tbody><tr><td class="c-lbl">Adab</td><td class="note"><div data-doc="adab"></div></td></tr></tbody>
+            </table>
+
+            <div class="sign">
+              <div class="col">
+                <div class="head">
+                  <div>Orang tua/ Wali Santri/ Wati</div>
+                  <div>&nbsp;</div>
+                </div>
+                <div class="paren">(<span class="fill" data-doc="wali"></span>)</div>
+              </div>
+              <div class="col">
+                <div class="head">
+                  <div><span data-doc="kota"></span>, <span data-doc="tanggal"></span></div>
+                  <div>Muallimah</div>
+                </div>
+                <div class="paren">(<span class="fill" data-doc="muallimah"></span>)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="actionbar">
+  <span class="save-pill" id="status">Tersimpan</span>
+  <button class="btn-main" id="btn-print">Cetak / Simpan PDF</button>
+  <button class="btn-ghost" id="btn-new">+ Baru</button>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="grabber"></div>
+  <div class="drawer-head">
+    <h2>Daftar Santri</h2>
+    <button class="icon-btn" id="btn-close-drawer">Tutup</button>
+  </div>
+  <div class="drawer-body" id="list"></div>
+  <div class="drawer-foot">
+    <button class="btn primary" id="btn-new2">+ Rapor Baru</button>
+    <div class="row2">
+      <button class="btn" id="btn-dup">Duplikat</button>
+      <button class="btn danger" id="btn-del">Hapus</button>
+    </div>
+    <div class="row2">
+      <button class="btn" id="btn-logo">Upload logo</button>
+      <button class="btn" id="btn-wm">Watermark: on</button>
+    </div>
+    <div class="row2">
+      <button class="btn" id="btn-export">Ekspor data</button>
+      <button class="btn" id="btn-import">Impor data</button>
+    </div>
+    <input type="file" id="file-json" accept="application/json" />
+    <input type="file" id="file-logo" accept="image/*" />
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="rbrs_rapor_v2", LOGO_KEY="rbrs_logo_v1", WM_KEY="rbrs_wm_v1", ITEMS=10;
+  var db={records:[],activeId:null}, saveTimer=null;
+
+  function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function todayID(){
+    var d=new Date(), b=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    return d.getDate()+" "+b[d.getMonth()]+" "+d.getFullYear();
+  }
+  function emptyItems(){var a=[];for(var i=0;i<ITEMS;i++)a.push("");return a;}
+  function blank(){
+    return {id:uid(),nama:"",hafalan:"",tilawah:"",aisar:"",periode:"",items:emptyItems(),adab:"",
+      kota:"Balikpapan",tanggal:todayID(),muallimah:"",wali:"",updatedAt:Date.now()};
+  }
+  function load(){
+    try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.records))db=p;}}catch(e){}
+    if(!db.records.length)db.records.push(blank());
+    db.records.forEach(function(r){
+      if(!Array.isArray(r.items))r.items=emptyItems();
+      while(r.items.length<ITEMS)r.items.push("");
+      if(!r.kota)r.kota="Balikpapan";
+    });
+    if(!db.records.some(function(r){return r.id===db.activeId;}))db.activeId=db.records[0].id;
+  }
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){setStatus("Gagal simpan");}}
+  function active(){return db.records.filter(function(r){return r.id===db.activeId;})[0];}
+  function setStatus(t){document.getElementById("status").textContent=t;}
+  function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+    setTimeout(function(){t.classList.remove("show");},1800);}
+
+  var inputs=[].slice.call(document.querySelectorAll("[data-f]"));
+  var itemInputs=[].slice.call(document.querySelectorAll("[data-item]"));
+  var docFields=[].slice.call(document.querySelectorAll("[data-doc]"));
+  var docItems=[].slice.call(document.querySelectorAll("[data-docitem]"));
+
+  function paintDoc(){
+    var r=active();
+    docFields.forEach(function(el){el.textContent=r[el.getAttribute("data-doc")]||"";});
+    docItems.forEach(function(el){el.textContent=r.items[+el.getAttribute("data-docitem")]||"";});
+    document.getElementById("who").textContent=(r.nama||"(tanpa nama)")+(r.periode?" \u00b7 "+r.periode:"");
+  }
+  function render(){
+    var r=active();
+    inputs.forEach(function(el){el.value=r[el.getAttribute("data-f")]||"";});
+    itemInputs.forEach(function(el){el.value=r.items[+el.getAttribute("data-item")]||"";});
+    paintDoc();renderList();
+  }
+  function renderList(){
+    var box=document.getElementById("list");box.innerHTML="";
+    db.records.forEach(function(r){
+      var b=document.createElement("button");b.type="button";
+      b.className="rec"+(r.id===db.activeId?" active":"");
+      b.innerHTML='<span class="dot"></span><span class="txt"><strong></strong><span></span></span>';
+      b.querySelector("strong").textContent=r.nama||"(tanpa nama)";
+      b.querySelector(".txt span").textContent=[r.periode,r.hafalan].filter(Boolean).join(" \u00b7 ")||"Belum ada periode";
+      b.addEventListener("click",function(){db.activeId=r.id;persist();render();closeDrawer();});
+      box.appendChild(b);
+    });
+  }
+  function queueSave(){
+    setStatus("Menyimpan\u2026");clearTimeout(saveTimer);
+    saveTimer=setTimeout(function(){persist();renderList();setStatus("Tersimpan");},400);
+  }
+
+  inputs.forEach(function(el){
+    el.addEventListener("input",function(){
+      var r=active();r[el.getAttribute("data-f")]=el.value;r.updatedAt=Date.now();paintDoc();queueSave();fitDoc();
+    });
+  });
+  itemInputs.forEach(function(el){
+    el.addEventListener("input",function(){
+      var r=active();r.items[+el.getAttribute("data-item")]=el.value;r.updatedAt=Date.now();paintDoc();queueSave();fitDoc();
+    });
+  });
+
+  var tabForm=document.getElementById("tab-form"), tabDoc=document.getElementById("tab-doc");
+  var panForm=document.getElementById("panel-form"), panDoc=document.getElementById("panel-doc");
+  function showTab(which){
+    var isDoc=which==="doc";
+    tabDoc.setAttribute("aria-selected",isDoc?"true":"false");
+    tabForm.setAttribute("aria-selected",isDoc?"false":"true");
+    panDoc.classList.toggle("active",isDoc);
+    panForm.classList.toggle("active",!isDoc);
+    if(isDoc)fitDoc();
+    window.scrollTo(0,0);
+  }
+  tabForm.addEventListener("click",function(){showTab("form");});
+  tabDoc.addEventListener("click",function(){showTab("doc");});
+
+  var SHEET_W=794;
+  function fitDoc(){
+    var vp=document.getElementById("doc-viewport"), sc=document.getElementById("doc-scale");
+    if(!vp||!vp.clientWidth)return;
+    var s=Math.min(1,vp.clientWidth/SHEET_W);
+    sc.style.transform="scale("+s+")";
+    var h=document.getElementById("sheet").offsetHeight||1123;
+    vp.style.height=Math.ceil(h*s)+"px";
+  }
+  window.addEventListener("resize",fitDoc);
+  window.addEventListener("orientationchange",function(){setTimeout(fitDoc,250);});
+
+  var drawer=document.getElementById("drawer"), backdrop=document.getElementById("backdrop");
+  function openDrawer(){drawer.classList.add("open");backdrop.classList.add("open");drawer.setAttribute("aria-hidden","false");}
+  function closeDrawer(){drawer.classList.remove("open");backdrop.classList.remove("open");drawer.setAttribute("aria-hidden","true");}
+  document.getElementById("btn-drawer").addEventListener("click",openDrawer);
+  document.getElementById("btn-close-drawer").addEventListener("click",closeDrawer);
+  backdrop.addEventListener("click",closeDrawer);
+
+  function newRecord(){
+    var r=blank();db.records.push(r);db.activeId=r.id;persist();render();closeDrawer();
+    showTab("form");document.getElementById("f-nama").focus();toast("Rapor baru dibuat");
+  }
+  document.getElementById("btn-new").addEventListener("click",newRecord);
+  document.getElementById("btn-new2").addEventListener("click",newRecord);
+  document.getElementById("btn-dup").addEventListener("click",function(){
+    var c=JSON.parse(JSON.stringify(active()));c.id=uid();c.nama=(c.nama||"(tanpa nama)")+" \u2014 salinan";
+    db.records.push(c);db.activeId=c.id;persist();render();closeDrawer();toast("Rapor diduplikat");
+  });
+  document.getElementById("btn-del").addEventListener("click",function(){
+    var r=active();
+    if(!confirm('Hapus rapor "'+(r.nama||"(tanpa nama)")+'"?'))return;
+    db.records=db.records.filter(function(x){return x.id!==r.id;});
+    if(!db.records.length)db.records.push(blank());
+    db.activeId=db.records[0].id;persist();render();toast("Rapor dihapus");
+  });
+  document.getElementById("btn-print").addEventListener("click",function(){
+    closeDrawer();setTimeout(function(){window.print();},120);
+  });
+
+  document.getElementById("btn-export").addEventListener("click",function(){
+    var blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="rapor-bacaan-santri.json";a.click();URL.revokeObjectURL(a.href);
+  });
+  document.getElementById("btn-import").addEventListener("click",function(){document.getElementById("file-json").click();});
+  document.getElementById("file-json").addEventListener("change",function(e){
+    var f=e.target.files[0];if(!f)return;var fr=new FileReader();
+    fr.onload=function(){
+      try{
+        var data=JSON.parse(fr.result), inc=Array.isArray(data)?data:(data.records||[]);
+        if(!inc.length)throw new Error("kosong");
+        inc.forEach(function(r){
+          r.id=uid();
+          if(!Array.isArray(r.items))r.items=emptyItems();
+          while(r.items.length<ITEMS)r.items.push("");
+          if(!r.kota)r.kota="Balikpapan";
+          db.records.push(r);
+        });
+        db.activeId=db.records[db.records.length-1].id;
+        persist();render();toast(inc.length+" rapor diimpor");
+      }catch(err){alert("File tidak dikenali.");}
+      e.target.value="";
+    };
+    fr.readAsText(f);
+  });
+
+  var logoBox=document.getElementById("logo"), wmBox=document.getElementById("watermark"), sheet=document.getElementById("sheet");
+  function paintLogo(){
+    var src=localStorage.getItem(LOGO_KEY);
+    logoBox.innerHTML="";wmBox.innerHTML="";
+    if(src){
+      var i1=document.createElement("img");i1.src=src;i1.alt="Logo Rumah Belajar Riyadhussunnah";
+      i1.addEventListener("load",fitDoc);logoBox.appendChild(i1);logoBox.classList.add("has-img");
+      var i2=document.createElement("img");i2.src=src;i2.alt="";wmBox.appendChild(i2);
+    }else{logoBox.textContent="Logo belum diunggah";logoBox.classList.remove("has-img");}
+  }
+  function paintWm(){
+    var on=localStorage.getItem(WM_KEY)!=="off";
+    sheet.classList.toggle("wm-on",on);
+    document.getElementById("btn-wm").textContent="Watermark: "+(on?"on":"off");
+  }
+  document.getElementById("btn-logo").addEventListener("click",function(){document.getElementById("file-logo").click();});
+  document.getElementById("btn-wm").addEventListener("click",function(){
+    localStorage.setItem(WM_KEY,localStorage.getItem(WM_KEY)==="off"?"on":"off");paintWm();
+  });
+  document.getElementById("file-logo").addEventListener("change",function(e){
+    var f=e.target.files[0];if(!f)return;var fr=new FileReader();
+    fr.onload=function(){
+      try{localStorage.setItem(LOGO_KEY,fr.result);paintLogo();toast("Logo diperbarui");}
+      catch(err){alert("Ukuran gambar terlalu besar. Gunakan file di bawah ~1 MB.");}
+      e.target.value="";
+    };
+    fr.readAsDataURL(f);
+  });
+
+  document.addEventListener("keydown",function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="s"){e.preventDefault();persist();renderList();toast("Tersimpan");}
+    if(e.key==="Escape")closeDrawer();
+  });
+
+  load();paintLogo();paintWm();render();fitDoc();setTimeout(fitDoc,300);
+})();
+</script>
+</body>
+</html>
