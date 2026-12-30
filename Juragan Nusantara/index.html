@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juragan Nusantara</title>
+<meta name="claude:search" content="Game papan monopoli keliling Indonesia untuk keluarga besar, 2 sampai 20 pemain di satu layar. Pemain memilih boneka karakter, mengocok dadu dalam batok kelapa, membeli kota dari Sabang sampai Merauke, membangun rumah dan hotel, tawar-menawar, lelang, dan mengambil kartu lucu berisi tantangan. Papannya 3D di pulau tropis dengan cuaca yang berganti. Monopoly-style family board game, permainan papan, arisan.">
+<link rel="stylesheet" href="huruf.css"><link rel="stylesheet" href="gaya.css"></head><body>
+<canvas id="kv" aria-label="Papan permainan"></canvas>
+<div id="muat"><b>Juragan Nusantara</b><span>Menyiapkan pulau…</span></div>
+<main id="awal"></main>
+<div id="main" hidden>
+  <aside id="kiri"><ol id="daftar"></ol></aside>
+  <aside id="kanan"><header id="info"></header><section id="panel" aria-live="polite"></section></aside>
+  <div id="umum" role="status" hidden></div>
+  <nav id="alat"><button data-a="sorak">Sorak</button><button data-a="batal">Batalkan</button><button data-a="jeda">Jeda</button><button data-a="menu">Menu</button></nav>
+</div>
+<div id="balon" aria-hidden="true"></div>
+<div id="sela" aria-hidden="true"></div>
+<div id="lapis" hidden></div>
+<div id="tunjuk" hidden></div><div id="terbang" aria-hidden="true"></div>
+<dialog id="dlg"></dialog>
+<script src="three.min.js"></script><script src="ikon.js"></script><script src="data.js"></script><script src="aturan.js"></script><script src="bunyi.js"></script><script src="musik.js"></script><script src="suara.js"></script><script src="model.js"></script><script src="dunia.js"></script>
+<script src="lensa.js"></script><script src="papan.js"></script><script src="main.js"></script>
+</body></html>

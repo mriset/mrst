@@ -1,0 +1,27 @@
+JURAGAN NUSANTARA
+Monopoli keliling Indonesia untuk keluarga besar, 2 sampai 20 orang.
+
+CARA MEMBUKA
+1. Klik kanan file zip, pilih Extract All. Jangan dibuka langsung dari dalam zip.
+2. Buka foldernya, klik dua kali index.html. Pakai Chrome atau Edge.
+3. Klik Layar penuh, sambungkan laptop ke TV.
+Tidak perlu internet.
+
+CARA MULAI
+Ketik nama pemain, boleh sekaligus dan dipisah koma. Klik gambar karakternya kalau mau ganti.
+Ukuran papan menyesuaikan jumlah pemain: 2 sampai 9 orang 40 petak, 10 sampai 14 orang 48 petak, 15 sampai 20 orang 64 petak. Bisa juga dipilih sendiri.
+Di papan 64 petak ada dadu kilat warna emas, jadi langkahnya lebih jauh.
+
+JUAL BELI KOTA
+1. Saat giliranmu, klik Jual beli kota, lalu pilih kota orang yang kamu mau.
+2. Taruh uangnya, klik Ajukan, lalu oper mouse ke pemilik kota.
+3. Pemiliknya menjawab: terima, minta lebih, atau tolak.
+Kotamu sendiri juga bisa ditawarkan ke orang lain. Sekali tiap giliran.
+
+UNTUK HOST
+Nama petak kurang jelas dari jauh: arahkan mouse ke petaknya, namanya muncul besar.
+Salah klik: tombol Batalkan. Istirahat: tombol Jeda.
+Ada yang pulang duluan, ubah uang, akhiri lebih cepat: tombol Menu.
+Permainan tersimpan otomatis di browser laptop itu. Kalau tertutup, buka lagi lalu pilih Lanjutkan permainan tadi.
+Grafis menyesuaikan sendiri dengan laptop, jadi tidak perlu diatur. Kalau masih patah-patah, buka Suara dan grafis lalu pilih Ringan. Efeknya tetap lengkap, hanya papannya sedikit kurang tajam.
+Laptop dicolok ke listrik dan mode hemat baterai dimatikan supaya paling lancar.
